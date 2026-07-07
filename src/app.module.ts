@@ -30,9 +30,10 @@ import { SalesModule } from './sales/sales.module';
             'Missing MongoDB connection string. Set MONGODB_URI (or MONGODB_URL / DATABASE_URL) in the environment',
           );
         }
+        const dbName = configService.get<string>('MONGODB_DB_NAME') || 'pos_prmt_core_db';
         return {
           uri,
-          dbName: 'pos_db',
+          dbName,
         };
       },
     }),
